@@ -1,8 +1,10 @@
 import { business } from '../content/business';
+import { summarizeHours } from '../lib/hours';
 import { HerringboneParquetBand, RoseCartouche, RoseWindowWatermark } from './art/ornaments';
 import { SiteLink } from './site-link';
 
 export function SiteFooter() {
+  const hoursRows = summarizeHours(business.officeHours);
   return (
     <footer className="mt-0">
       <HerringboneParquetBand heightClass="h-8" />
@@ -22,10 +24,14 @@ export function SiteFooter() {
                 </p>
               </div>
             </div>
-            <address className="not-italic text-sm leading-relaxed text-on-primary/90">
-              <p>{business.address.formatted}</p>
-              <p className="text-on-primary/75">{business.address.landmark}</p>
-            </address>
+            {business.address.formatted || business.address.landmark ? (
+              <address className="not-italic text-sm leading-relaxed text-on-primary/90">
+                {business.address.formatted ? <p>{business.address.formatted}</p> : null}
+                {business.address.landmark ? (
+                  <p className="text-on-primary/75">{business.address.landmark}</p>
+                ) : null}
+              </address>
+            ) : null}
             <div className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
               <a
                 className="underline decoration-gilt underline-offset-4 hover:text-gilt"
@@ -45,26 +51,32 @@ export function SiteFooter() {
           </div>
 
           {/* Events Office Hours */}
-          <div className="space-y-2.5 text-sm">
-            <h2 className="font-display text-xs font-semibold tracking-[0.2em] uppercase text-gilt">
-              Events Office Hours
-            </h2>
-            <dl className="space-y-1 text-on-primary/90">
-              <div className="flex justify-between gap-4 border-b border-on-primary/15 pb-1">
-                <dt>Tuesday – Friday</dt>
-                <dd>10 am – 6 pm</dd>
-              </div>
-              <div className="flex justify-between gap-4 border-b border-on-primary/15 pb-1">
-                <dt>Saturday</dt>
-                <dd>10 am – 4 pm</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt>Sunday &amp; Monday</dt>
-                <dd>Closed</dd>
-              </div>
-            </dl>
-            <p className="pt-1 text-xs text-on-primary/75">{business.hoursNote}</p>
-          </div>
+          {hoursRows.length > 0 ? (
+            <div className="space-y-2.5 text-sm">
+              <h2 className="font-display text-xs font-semibold tracking-[0.2em] uppercase text-gilt">
+                Events Office Hours
+              </h2>
+              <dl className="space-y-1 text-on-primary/90">
+                {hoursRows.map((row, idx) => (
+                  <div
+                    key={row.label}
+                    className={`flex justify-between gap-4 ${idx < hoursRows.length - 1 ? 'border-b border-on-primary/15 pb-1' : ''}`}
+                  >
+                    <dt>{row.label}</dt>
+                    <dd>{row.time}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="pt-1 text-xs text-on-primary/75">{business.hoursNote}</p>
+            </div>
+          ) : (
+            <div className="space-y-2.5 text-sm">
+              <h2 className="font-display text-xs font-semibold tracking-[0.2em] uppercase text-gilt">
+                Private Viewings
+              </h2>
+              <p className="text-xs text-on-primary/80">{business.hoursNote}</p>
+            </div>
+          )}
 
           {/* Navigation */}
           <div className="space-y-3 text-sm">
@@ -104,7 +116,7 @@ export function SiteFooter() {
         <div className="border-t border-on-primary/20">
           <div className="wrap py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-on-primary/80">
             <p>
-              {business.name} · {business.address.city}, {business.address.region}
+              {business.name} · Savannah, GA
             </p>
             <span title="Made with love by jamstacks.net">
               with{' '}

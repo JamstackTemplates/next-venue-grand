@@ -94,12 +94,14 @@ function HeroActions({
 }
 
 function HeroFacts({ facts }: { facts: readonly string[] }) {
+  const visible = facts.filter((fact) => fact.trim().length > 0);
+  if (visible.length === 0) return null;
   return (
     <ul
       aria-label="Venue highlights"
       className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-gilt/70 pt-4 font-display text-xs font-semibold tracking-[0.16em] uppercase text-ink"
     >
-      {facts.map((fact, idx) => (
+      {visible.map((fact, idx) => (
         <li key={fact} className="inline-flex items-center gap-5">
           {idx > 0 ? (
             <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-gilt" />
@@ -341,7 +343,7 @@ export function VisitBand({
     <section className="relative overflow-hidden boiserie-bg">
       <HerringboneParquetBand heightClass="h-6" />
       <RoseWindowWatermark className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80" />
-      <div className="relative wrap py-16 sm:py-20 grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start">
+      <div className={`relative wrap py-16 sm:py-20 grid gap-10 lg:items-start ${right ? 'lg:grid-cols-[1fr_1.05fr]' : 'max-w-2xl'}`}>
         <div className="space-y-5">
           <div>
             <p className="eyebrow">{eyebrow}</p>
@@ -351,7 +353,7 @@ export function VisitBand({
           </div>
           {left}
         </div>
-        <div>{right}</div>
+        {right ? <div>{right}</div> : null}
       </div>
     </section>
   );

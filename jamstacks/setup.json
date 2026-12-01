@@ -1,0 +1,510 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Venue name",
+        "maxLength": 100
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120,
+        "description": "Main display headline at the top of the homepage."
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your venue and rooms in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        }
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Venue address",
+        "description": "Shown on the public website and used for Google Maps.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "State or region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode or ZIP",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Events office hours",
+        "description": "Use 24-hour times such as 10:00–18:00. Leave a day blank if closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–18:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–18:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–18:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–18:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–18:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–16:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "10:00–16:00"
+            }
+          }
+        }
+      }
+    }
+  },
+  "files": {
+    "app/contact/page.tsx": "a724e459b0db50e7b053dafdad8a04d9ac9e9f1fc2b226c32e547608597a3618",
+    "app/gallery/page.tsx": "9841ab43e93fa600ef1e08813022b85a919a8734a888f2d07e9ba72b492d6953",
+    "app/packages/page.tsx": "35aaf90063edb3b9669decede001e7ca2726fe5ca186cc317a27ed49dc33d14e",
+    "app/page.tsx": "8a8bb45b7183b7b6ce9e34c1ef581ddb138a803bec12a0ef902ff009f73a0a86",
+    "app/spaces/page.tsx": "38acd39f44d67b39e446707afcd6c9449157044e1b6ca6d09ca276ebf81f5e7c",
+    "components/home-sections.tsx": "0f30e260ec52612109ae364f33f695bee6283f78b586e04f4d2e76fa6c0ab969",
+    "components/site-footer.tsx": "afbe3f4dceadb1539a30b41d3aa1ba63012684655983cc6f0e281725ea15212f",
+    "components/site-header.tsx": "17aa3c8956b2e8a08972ba8bf7019e0b0170fe6e7fb2adf595b9f941bba5cec4",
+    "content/business.ts": "afa5c5dfdb1c0dea6172564ab059d06efaf1bbd955f9d6523eaa6e835d6a3408",
+    "site.config.json": "0b218755ff0776650069c04f76c7f15df68c936aac8f0489f69a487a65268307"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"A ballroom on Forsyth Park, ready for your evening.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"Five rooms under one 1912 roof, from a library salon for 12 to a gilded ballroom for 300.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"events@rosewoodhall.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"(912) 555-0148\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"214 Gaston Street West, Savannah, GA, 31401, US\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>.+), (?<city>[^,]+), (?<region>[^,]+), (?<postal>[^,]+), (?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress",
+              "address.addressLocality",
+              "address.addressRegion",
+              "address.postalCode",
+              "address.addressCountry"
+            ],
+            "separator": ", "
+          }
+        ]
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Tu-Fr 10:00–18:00; Sa 10:00–16:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Tu-Fr (?<weekday>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/page.tsx",
+      "find": "On Forsyth Park",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "empty": "Private Viewings"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"On Forsyth Park\"",
+      "format": "tsValue",
+      "fromField": "address.addressLocality"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/contact/page.tsx",
+      "find": "Savannah · Forsyth Park",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "empty": "By Appointment"
+    },
+    {
+      "whenChanged": [
+        "hours"
+      ],
+      "file": "app/gallery/page.tsx",
+      "find": " Tuesday through Saturday",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/packages/page.tsx",
+      "find": " in Savannah",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/packages/page.tsx",
+      "find": "before Georgia sales tax",
+      "replace": "before local sales tax"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/spaces/page.tsx",
+      "find": ", facing Forsyth Park",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/spaces/page.tsx",
+      "find": "Gaston Street entrance",
+      "replace": "main entrance"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/spaces/page.tsx",
+      "find": "Savannah Historic District",
+      "replace": "local"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/spaces/page.tsx",
+      "find": "licensed Savannah bakers",
+      "replace": "licensed bakers"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/spaces/page.tsx",
+      "find": "Gaston Lane load-in",
+      "replace": "Service load-in"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "app/spaces/page.tsx",
+      "find": "the level Gaston Lane door",
+      "replace": "the level service door"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/home-sections.tsx",
+      "find": " · Savannah",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "prefix": " · "
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/site-header.tsx",
+      "find": "Forsyth Park · ",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "suffix": " · "
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": " · Savannah, GA",
+      "format": "jsxText",
+      "fromField": "address.addressLocality",
+      "prefix": " · "
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"A ballroom on Forsyth Park, ready for your evening.\"",
+      "format": "tsValue",
+      "replace": "A grand ballroom, ready for your evening."
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"On the north side of Forsyth Park\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Facing the north side of Forsyth Park between Whitaker and Barnard Streets. Step-free guest entrance under the Gaston Street portico; florist and band load-in via the Gaston Lane door.\"",
+      "format": "tsValue",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "content/business.ts",
+      "find": "\"Complimentary valet drop-off at the Gaston Street portico for evening events, metered street parking along Forsyth Park, and public garages three blocks north on Liberty Street.\"",
+      "format": "tsValue",
+      "replace": ""
+    }
+  ]
+}

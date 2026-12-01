@@ -1,3 +1,4 @@
+import { business } from '../../content/business';
 import type { Floor, PlanLayoutKind, Space } from '../../content/spaces';
 import { HALL_PLAN_ROOMS, type PlanRoomGeometry } from '../../lib/hall-plan-data';
 
@@ -159,8 +160,8 @@ export function HallPlanFloorSvg({
       role="group"
       aria-label={
         floor === 'ground'
-          ? 'Ground floor architectural plan of Rosewood Hall'
-          : 'Upper floor architectural plan of Rosewood Hall'
+          ? `Ground floor architectural plan of ${business.name}`
+          : `Upper floor architectural plan of ${business.name}`
       }
     >
       {/* Celadon architectural sheet */}
@@ -328,10 +329,10 @@ export function HallPlanFloorSvg({
           <rect width="186" height="28" fill="var(--surface)" stroke="var(--gilt)" strokeWidth="1" />
           <ellipse cx="20" cy="14" rx="12" ry="9" fill="var(--primary)" stroke="var(--gilt)" strokeWidth="0.9" />
           <text x="20" y="17" textAnchor="middle" fill="var(--on-primary)" fontFamily="var(--font-display)" fontSize="7.5" fontWeight="600">
-            RH
+            {business.monogram}
           </text>
           <text x="40" y="12" fill="var(--ink)" fontFamily="var(--font-display)" fontSize="8" fontWeight="600" letterSpacing="1.3">
-            ROSEWOOD HALL · 1912
+            {business.name.toUpperCase()}
           </text>
           <text x="40" y="22" fill="var(--muted)" fontFamily="var(--font-display)" fontSize="6.8" letterSpacing="1.1">
             {floor === 'ground' ? 'GROUND FLOOR PLAN' : 'UPPER FLOOR PLAN'}

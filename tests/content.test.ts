@@ -27,11 +27,10 @@ function assertUniqueUrlSafeIds(collection: string, items: readonly { id: string
 }
 
 test('business content has actionable required fields and valid office hours', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'email', 'phone', 'directions', 'parking', 'hoursNote'] as const) {
+  for (const key of ['name', 'tagline', 'introduction', 'email', 'hoursNote'] as const) {
     assert.ok(business[key].trim(), `business.${key}: required`);
   }
   assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.ok(business.address.formatted.trim(), 'business.address.formatted: required');
   assert.ok(business.enquiries.title.trim(), 'business.enquiries.title: required');
   assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
   assert.ok(business.enquiries.confirmationNote.trim(), 'business.enquiries.confirmationNote: required');
@@ -39,7 +38,9 @@ test('business content has actionable required fields and valid office hours', (
   for (const tip of business.enquiries.usefulToInclude) {
     assert.ok(tip.trim(), 'business.enquiries.usefulToInclude: empty tip');
   }
-  assert.doesNotThrow(() => validateHours(business.officeHours));
+  if (business.officeHours.length > 0) {
+    assert.doesNotThrow(() => validateHours(business.officeHours));
+  }
 });
 
 test('spaces have valid dimensions, capacities, outdoor ceiling rules and unique IDs', () => {
@@ -160,8 +161,17 @@ test('structured data emits EventVenue with capacity derived from content and es
   assert.equal(schema.name, business.name);
   assert.equal(schema.maximumAttendeeCapacity, 300);
   assert.equal(schema.maximumAttendeeCapacity, maxReceptionCapacity());
-  assert.equal(schema.address['@type'], 'PostalAddress');
-  assert.equal(schema.openingHoursSpecification.length, 5);
+  if (business.address.formatted) {
+    assert.equal(schema.address, business.address.formatted);
+  } else {
+    assert.equal(schema.address, undefined);
+  }
+  const openCount = business.officeHours.filter((entry) => entry.opens && entry.closes).length;
+  if (openCount > 0) {
+    assert.equal(schema.openingHoursSpecification?.length, openCount);
+  } else {
+    assert.equal(schema.openingHoursSpecification, undefined);
+  }
 
   const dangerous = { name: '</script><script>alert(1)</script>', text: '< & >' };
   const encoded = jsonLd(dangerous);

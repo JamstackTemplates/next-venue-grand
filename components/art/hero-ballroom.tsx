@@ -1,7 +1,7 @@
 import { asset } from '../../lib/paths';
 
 const HERO_ALT =
-  'Architectural illustration of the 1912 Grand Ballroom at Rosewood Hall on Forsyth Park with vaulted gilded ceiling, three tiered crystal chandeliers, arched windows, emerald-draped stage alcove, herringbone oak parquet and candlelit banquet tables';
+  'Architectural illustration of the Grand Ballroom with vaulted gilded ceiling, three tiered crystal chandeliers, arched windows, emerald-draped stage alcove, herringbone oak parquet and candlelit banquet tables';
 
 /**
  * Hero artwork: The 1912 Grand Ballroom at Rosewood Hall presented inside a

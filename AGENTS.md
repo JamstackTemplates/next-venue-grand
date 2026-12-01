@@ -17,7 +17,7 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds Rosewood Hall's shared venue details, office hours and enquiry copy.
+`content/business.ts` holds the bindable setup literals (`headline`, `introduction`, `publicEmail`, `publicPhone`, `mapAddress`, `addressLandmark`, `addressDirections`, `addressParking`, `openingSchedule`, with `venueName`/`monogram` derived from `site.config.json` and `officeHours` parsed via `parseOpeningHours`) along with Rosewood Hall's shared venue details and enquiry copy.
 Structured collections live in `content/spaces.ts` (rooms & capacities), `content/packages.ts`
 (priced event packages & availability) and `content/gallery.ts` (12 illustrated vignettes).
 Page-specific copy lives directly in each route's `app/**/page.tsx` (`app/page.tsx`,

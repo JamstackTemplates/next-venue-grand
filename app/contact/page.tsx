@@ -74,14 +74,19 @@ export default function ContactPage() {
                     The online enquiry form is not connected on this preview. Please email{' '}
                     <a className="text-link wrap-anywhere" href={`mailto:${business.email}`}>
                       {business.email}
-                    </a>{' '}
-                    or telephone{' '}
-                    <a
-                      className="text-link"
-                      href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
-                    >
-                      {business.phone}
-                    </a>{' '}
+                    </a>
+                    {business.phone ? (
+                      <>
+                        {' '}
+                        or telephone{' '}
+                        <a
+                          className="text-link"
+                          href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                        >
+                          {business.phone}
+                        </a>
+                      </>
+                    ) : null}{' '}
                     with your event details.
                   </p>
                 </div>
@@ -126,37 +131,45 @@ export default function ContactPage() {
               ) : null}
             </div>
 
-            <div className="border-t border-gilt/45 pt-5 space-y-2">
-              <h3 className="font-display text-sm tracking-[0.14em] uppercase text-ink">
-                Address &amp; Directions
-              </h3>
-              <address className="not-italic text-base text-ink">
-                <p>{business.address.formatted}</p>
-                <p className="text-sm text-muted">{business.address.landmark}</p>
-              </address>
-              <p className="text-sm text-muted">{business.directions}</p>
-              <p className="text-sm text-muted">{business.parking}</p>
-              <p className="pt-1">
-                <a
-                  href={directionsHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link font-display text-xs tracking-[0.16em] uppercase"
-                >
-                  Get directions on Google Maps
-                </a>
-              </p>
+            {business.address.formatted ? (
+              <div className="border-t border-gilt/45 pt-5 space-y-2">
+                <h3 className="font-display text-sm tracking-[0.14em] uppercase text-ink">
+                  Address &amp; Directions
+                </h3>
+                <address className="not-italic text-base text-ink">
+                  <p>{business.address.formatted}</p>
+                  {business.address.landmark ? (
+                    <p className="text-sm text-muted">{business.address.landmark}</p>
+                  ) : null}
+                </address>
+                {business.directions ? <p className="text-sm text-muted">{business.directions}</p> : null}
+                {business.parking ? <p className="text-sm text-muted">{business.parking}</p> : null}
+                <p className="pt-1">
+                  <a
+                    href={directionsHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link font-display text-xs tracking-[0.16em] uppercase"
+                  >
+                    Get directions on Google Maps
+                  </a>
+                </p>
+              </div>
+            ) : null}
+          </div>
+
+          {business.officeHours.length > 0 ? (
+            <HoursPlate hours={business.officeHours} note={business.hoursNote} />
+          ) : null}
+
+          {business.address.formatted ? (
+            <div className="gilt-frame bg-surface p-3 no-print">
+              <GoogleMap
+                address={business.address.formatted}
+                title={`Map showing ${business.name} at ${business.address.formatted}`}
+              />
             </div>
-          </div>
-
-          <HoursPlate hours={business.officeHours} note={business.hoursNote} />
-
-          <div className="gilt-frame bg-surface p-3 no-print">
-            <GoogleMap
-              address={business.address.formatted}
-              title={`Map showing ${business.name} at ${business.address.formatted}`}
-            />
-          </div>
+          ) : null}
         </aside>
         </div>
       </div>

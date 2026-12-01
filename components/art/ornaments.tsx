@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { business } from '../../content/business';
 
 /** Oval "RH" monogram cartouche wreathed with heritage roses. */
 export function RoseCartouche({
@@ -67,7 +68,7 @@ export function RoseCartouche({
         fontWeight="600"
         letterSpacing="2.5"
       >
-        RH
+        {business.monogram}
       </text>
       {/* Crest rose top & base rose */}
       <g transform="translate(48 11)">

@@ -14,7 +14,7 @@ import {
 } from '../components/home-sections';
 import { HoursPlate } from '../components/hours-plate';
 import { SiteLink } from '../components/site-link';
-import { business } from '../content/business';
+import { business, headline, heroLocation } from '../content/business';
 import { gallery } from '../content/gallery';
 import { formatPriceUnit, formatUsd, packages, PACKAGE_KIND_LABELS } from '../content/packages';
 import { maxReceptionCapacity, primaryRoomCount, SPACE_BY_ID, spaces } from '../content/spaces';
@@ -24,6 +24,18 @@ import { businessStructuredData, jsonLd } from '../lib/structured-data';
 export const metadata: Metadata = {
   alternates: { canonical: absoluteUrl('/') },
 };
+
+function renderHeadline(text: string) {
+  const trimmed = text.trim();
+  const lastSpace = trimmed.lastIndexOf(' ');
+  if (lastSpace <= 0) return trimmed;
+  return (
+    <>
+      {trimmed.slice(0, lastSpace)}{' '}
+      <BallroomHero.Script>{trimmed.slice(lastSpace + 1)}</BallroomHero.Script>
+    </>
+  );
+}
 
 export default function HomePage() {
   const featuredPackages = packages.filter((p) => p.featured);
@@ -40,14 +52,8 @@ export default function HomePage() {
 
       {/* 1. Split Asymmetric Ballroom Hero */}
       <BallroomHero>
-        <BallroomHero.Heading>
-          A ballroom on Forsyth Park, ready for your{' '}
-          <BallroomHero.Script>evening.</BallroomHero.Script>
-        </BallroomHero.Heading>
-        <BallroomHero.Lead>
-          Five rooms under one {business.established} roof, from a library salon for 12 to a gilded
-          ballroom for {maxGuests}.
-        </BallroomHero.Lead>
+        <BallroomHero.Heading>{renderHeadline(headline)}</BallroomHero.Heading>
+        <BallroomHero.Lead>{business.introduction}</BallroomHero.Lead>
         <BallroomHero.Actions
           primaryHref="/contact/"
           primaryLabel="Enquire about a date"
@@ -55,7 +61,7 @@ export default function HomePage() {
           secondaryLabel="See the spaces"
         />
         <BallroomHero.Facts
-          facts={[`Up to ${maxGuests} guests`, `${roomCount} rooms`, 'On Forsyth Park']}
+          facts={[`Up to ${maxGuests} guests`, `${roomCount} rooms`, heroLocation]}
         />
       </BallroomHero>
 
@@ -236,25 +242,37 @@ export default function HomePage() {
         heading="Visit the Hall"
         left={
           <>
-            <address className="not-italic text-lg text-ink">
-              <p className="font-display tracking-[0.06em] uppercase">{business.address.formatted}</p>
-              <p className="mt-1 text-base text-muted">{business.address.landmark}</p>
-            </address>
-            <p className="text-base text-muted">{business.parking}</p>
+            {business.address.formatted || business.address.landmark ? (
+              <address className="not-italic text-lg text-ink">
+                {business.address.formatted ? (
+                  <p className="font-display tracking-[0.06em] uppercase">{business.address.formatted}</p>
+                ) : null}
+                {business.address.landmark ? (
+                  <p className="mt-1 text-base text-muted">{business.address.landmark}</p>
+                ) : null}
+              </address>
+            ) : null}
+            {business.parking ? <p className="text-base text-muted">{business.parking}</p> : null}
             <div className="pt-2 flex flex-wrap gap-3">
               <SiteLink href="/contact/" className="button">
                 Directions &amp; enquiries
               </SiteLink>
-              <a
-                href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
-                className="button button-quiet"
-              >
-                {business.phone}
-              </a>
+              {business.phone ? (
+                <a
+                  href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}
+                  className="button button-quiet"
+                >
+                  {business.phone}
+                </a>
+              ) : null}
             </div>
           </>
         }
-        right={<HoursPlate hours={business.officeHours} note={business.hoursNote} />}
+        right={
+          business.officeHours.length > 0 ? (
+            <HoursPlate hours={business.officeHours} note={business.hoursNote} />
+          ) : null
+        }
       />
     </>
   );

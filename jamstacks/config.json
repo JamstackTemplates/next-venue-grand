@@ -9,6 +9,10 @@
     "support-form"
   ],
   "configFile": "site.config.json",
+  "setup": {
+    "path": "jamstacks/setup.json",
+    "sha256": "7c00e74ec8536bd0dfecbb7dff87449b9603bfb978df78cde07989c4e207e07d"
+  },
   "screenshots": {
     "light": "jamstacks/home-light.jpg",
     "dark": "jamstacks/home-dark.jpg",

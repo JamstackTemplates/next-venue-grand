@@ -23,15 +23,8 @@ export function businessStructuredData() {
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(url ? { url } : {}),
     maximumAttendeeCapacity: maxReceptionCapacity(),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: business.address.street,
-      addressLocality: business.address.city,
-      addressRegion: business.address.region,
-      postalCode: business.address.postalCode,
-      addressCountry: business.address.country,
-    },
-    openingHoursSpecification,
+    ...(business.address.formatted ? { address: business.address.formatted } : {}),
+    ...(openingHoursSpecification.length > 0 ? { openingHoursSpecification } : {}),
   };
 }
 

@@ -3,13 +3,13 @@ import { ArchCorniceBorder } from '../../components/art/ornaments';
 import { GallerySalon } from '../../components/gallery-salon';
 import { PageHead } from '../../components/page-head';
 import { SiteLink } from '../../components/site-link';
+import { business } from '../../content/business';
 import { gallery } from '../../content/gallery';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Gallery',
-  description:
-    'Twelve illustrated scenes showing how Rosewood Hall dresses across weddings, galas, corporate days and milestone celebrations.',
+  description: `Twelve illustrated scenes showing how ${business.name} dresses across weddings, galas, corporate days and milestone celebrations.`,
   alternates: { canonical: absoluteUrl('/gallery/') },
 };
 

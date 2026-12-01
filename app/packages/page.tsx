@@ -11,13 +11,13 @@ import { ArchCorniceBorder, Chandelier, LaurelSwagBorder } from '../../component
 import { PackageCatalog } from '../../components/package-catalog';
 import { PageHead } from '../../components/page-head';
 import { SiteLink } from '../../components/site-link';
+import { business } from '../../content/business';
 import { packages } from '../../content/packages';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Packages',
-  description:
-    'Starting rates and inclusions for Rosewood Hall wedding, gala, conference and celebration packages in Savannah.',
+  description: `Starting rates and inclusions for ${business.name} wedding, gala, conference and celebration packages in Savannah.`,
   alternates: { canonical: absoluteUrl('/packages/') },
 };
 

@@ -2,10 +2,11 @@ import type { Metadata } from 'next';
 import { EmptyBallroom404 } from '../components/art/empty-ballroom-404';
 import { PlaceCard } from '../components/art/ornaments';
 import { SiteLink } from '../components/site-link';
+import { business } from '../content/business';
 
 export const metadata: Metadata = {
   title: 'Room Not Found',
-  description: "This room isn't on the plan at Rosewood Hall.",
+  description: `This room isn't on the plan at ${business.name}.`,
 };
 
 export default function NotFound() {

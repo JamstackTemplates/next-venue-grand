@@ -1,10 +1,19 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { business } from '../content/business.ts';
-import { DAYS, officeHoursStatus, openingLabel, validateHours, type OpeningHours } from '../lib/hours.ts';
+import { DAYS, officeHoursStatus, openingLabel, parseOpeningHours, validateHours, type OpeningHours } from '../lib/hours.ts';
 
 const sampleHours: OpeningHours[] = DAYS.map(day => day === 'Monday' ? { day } : { day, opens: '09:00', closes: '17:00' });
+const fixtureHallHours: OpeningHours[] = parseOpeningHours('Tu-Fr 10:00–18:00; Sa 10:00–16:00');
 const atSample = (date: string, zone = 'America/New_York') => openingLabel(sampleHours, zone, new Date(date));
+
+test('configured venue office hours form a valid schedule when supplied', () => {
+  if (business.officeHours.length > 0) {
+    assert.doesNotThrow(() => validateHours(business.officeHours));
+  }
+  assert.deepEqual(parseOpeningHours(''), []);
+  assert.equal(officeHoursStatus([], 'America/New_York').state, 'unknown');
+});
 
 test('opening inclusive, closing exclusive; business zone wins over visitor zone', () => {
   assert.equal(atSample('2026-11-17T13:59:00Z'), 'Closed · opens today at 09:00');
@@ -38,7 +47,7 @@ test('invalid/incomplete/overnight intervals name the weekday to fix', () => {
 });
 
 test('Rosewood Hall office hours: 10:00 open, 18:00/16:00 close, closed Sun/Mon and DST days in America/New_York', () => {
-  const atHall = (iso: string) => officeHoursStatus(business.officeHours, 'America/New_York', new Date(iso));
+  const atHall = (iso: string) => officeHoursStatus(fixtureHallHours, 'America/New_York', new Date(iso));
 
   // Tuesday in EST (UTC-5): 2026-11-17
   assert.deepEqual(atHall('2026-11-17T14:59:00Z'), {

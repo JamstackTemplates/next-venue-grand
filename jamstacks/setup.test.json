@@ -1,0 +1,28 @@
+{
+  "domain": "linden-chene.example",
+  "values": {
+    "name": "Linden & Chêne",
+    "timeZone": "Europe/London",
+    "description": "Linden & Chêne is a Georgian assembly hall and courtyard venue in Bath, offering five spaces for 12 to 300 guests, bespoke packages, floor plans and private viewings.",
+    "headline": "Historic rooms in Bath. Set for your celebration.",
+    "introduction": "Five Georgian rooms under one roof, from a quiet drawing room for 12 to a chandeliered hall for 300.",
+    "email": "enquiries@linden-chene.example",
+    "phone": "+44 1225 496 018",
+    "address": {
+      "streetAddress": "18 Royal Crescent Mews",
+      "addressLocality": "Bath",
+      "addressRegion": "",
+      "postalCode": "BA1 2LR",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "09:30–17:30",
+      "tuesday": "09:30–17:30",
+      "wednesday": "09:30–17:30",
+      "thursday": "09:30–19:00",
+      "friday": "09:30–17:00",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

@@ -13,14 +13,14 @@ import { AcanthusCorners, ArchCorniceBorder, EggAndDartFrieze, LaurelSwagBorder,
 import { HallPlan } from '../../components/hall-plan';
 import { PageHead } from '../../components/page-head';
 import { SiteLink } from '../../components/site-link';
+import { business } from '../../content/business';
 import { packages } from '../../content/packages';
 import { LAYOUT_KINDS, LAYOUT_LABELS, spaces } from '../../content/spaces';
 import { absoluteUrl } from '../../lib/paths';
 
 export const metadata: Metadata = {
   title: 'Spaces',
-  description:
-    'Explore the five bookable rooms and Rose Suite at Rosewood Hall, compare capacities across layouts and view the interactive 1912 floor plan.',
+  description: `Explore the five bookable rooms and Rose Suite at ${business.name}, compare capacities across layouts and view the interactive 1912 floor plan.`,
   alternates: { canonical: absoluteUrl('/spaces/') },
 };
 
@@ -197,7 +197,7 @@ export default function SpacesPage() {
             <div className="mt-6 overflow-x-auto">
               <table className="w-full min-w-[38rem] border-collapse text-sm sm:text-base">
                 <caption className="sr-only">
-                  Maximum guest capacities for every room at Rosewood Hall across all five layouts
+                  Maximum guest capacities for every room at {business.name} across all five layouts
                 </caption>
                 <thead>
                   <tr className="border-b-2 border-gilt">
